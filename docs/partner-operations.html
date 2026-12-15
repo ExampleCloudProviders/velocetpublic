@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner operations at a glance | Velocet</title>
+<meta name="description" content="Partner accounts, roles, business days and how requests are tracked.">
+<meta property="og:title" content="Partner operations at a glance | Velocet">
+<meta property="og:description" content="Partner accounts, roles, business days and how requests are tracked.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Partner operations at a glance</h1><p class="lead-dark">Partner accounts, roles, business days and how requests are tracked.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html" class="active">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><h3>Partner account</h3>
+<p>Each partner has a partner ID (for example <code>P10482</code>) and a Partner Portal organisation. Distributors have one partner ID and record the reseller on each customer; the billing file of a distributor covers the customers of all its resellers.</p>
+<div class="table-wrap"><table><thead><tr><th>Portal role</th><th>Can</th></tr></thead><tbody><tr><td>Partner admin</td><td>Manage portal users, SFTP keys and partner contacts; everything below</td></tr><tr><td>Operations</td><td>Submit onboarding forms and service requests; view customer accounts</td></tr><tr><td>Billing</td><td>Download billing files and invoices; open billing disputes</td></tr><tr><td>Read only</td><td>View customer accounts, requests and billing files</td></tr></tbody></table></div>
+<h3>Business days and cut-off</h3>
+<ul><li>Velocet partner operations works Monday to Friday, 08:00 to 20:00 CET, except Dutch public holidays.</li><li>Requests submitted after 16:00 CET are counted from the next business day.</li><li>Turnaround times are measured from submission to the status <code>Completed</code> in the Partner Portal.</li></ul>
+<h3>Request tracking</h3>
+<p>Every onboarding form and service request gets a request number (for example <code>REQ-2026-118342</code>) and moves through the statuses below. The portal emails the submitter at every status change.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Submitted</code></td><td>Received by Velocet, waiting for review</td></tr><tr><td><code>In review</code></td><td>Being checked by partner operations</td></tr><tr><td><code>Waiting for partner</code></td><td>Information is missing or unclear; the request comment says what is needed. The turnaround clock stops</td></tr><tr><td><code>Completed</code></td><td>Done; the confirmation email holds the details (for example the Velocet account ID)</td></tr><tr><td><code>Rejected</code></td><td>Not carried out; the reason is in the request</td></tr></tbody></table></div><nav class="docs-pager"><a href="index.html">← Overview</a><a href="customer-onboarding.html">Customer onboarding →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections and disputes | Velocet</title>
+<meta name="description" content="Re-issued files, adjustments in later months and how to dispute a line.">
+<meta property="og:title" content="Corrections and disputes | Velocet">
+<meta property="og:description" content="Re-issued files, adjustments in later months and how to dispute a line.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Corrections and disputes</h1><p class="lead-dark">Re-issued files, adjustments in later months and how to dispute a line.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html" class="active">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><h3>Re-issued files</h3>
+<p>If Velocet finds an error in a published file within 10 business days of publication, it re-issues the complete file for the same period with the next version number (for example <code>_v02</code>) and a credit note or corrected invoice. A re-issued file <strong>replaces</strong> the previous version entirely: discard every row of the earlier version. Re-issues are announced by email with the reason.</p>
+<h3>Adjustments in a later file</h3>
+<p>Errors found after 10 business days, and accepted disputes, are corrected in the next monthly file with rows of <code>line_type</code> <code>adjustment</code> (or <code>credit</code> for service level credits). These rows carry the period of the file they appear in, and <code>description</code> names the period being corrected.</p>
+<h3>Disputing a line</h3>
+<ol><li>Open a service request of type <code>Billing dispute</code> within 30 days of the file&#x27;s publication, naming the file, the <code>velocet_account_id</code> and the <code>sku</code>.</li><li>Velocet billing answers within 5 business days with the usage detail from the edge logs.</li><li>An accepted dispute is corrected by re-issue or adjustment as described above.</li></ol>
+<div class="callout">Customers can see their own usage in the dashboard and through the Edge Configuration API analytics endpoint. Those figures are operational and may differ slightly from the billing file because of late-arriving logs; the billing file is authoritative.</div><nav class="docs-pager"><a href="billing-delivery.html">← File delivery and SFTP</a><a href="edge-configuration-api.html">Edge Configuration API →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

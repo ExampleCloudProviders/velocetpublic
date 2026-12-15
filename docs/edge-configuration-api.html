@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Configuration API | Velocet</title>
+<meta name="description" content="The customer-facing API for zones, hostnames, purge, edge rules and traffic analytics.">
+<meta property="og:title" content="Edge Configuration API | Velocet">
+<meta property="og:description" content="The customer-facing API for zones, hostnames, purge, edge rules and traffic analytics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Edge Configuration API</h1><p class="lead-dark">The customer-facing API for zones, hostnames, purge, edge rules and traffic analytics.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html" class="active">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The Edge Configuration API lets a Velocet customer configure its own service. Every token belongs to one customer account and only reaches that account&#x27;s zones.</p>
+<div class="callout">This API is not a partner API. It cannot create or delete accounts, enable products, change rate plans, place orders or return billing or cost data. Partners who manage a customer&#x27;s configuration use a token created by the customer for them.</div>
+<h3>Authentication</h3>
+<p>Create an API token in the dashboard (Account → API tokens). A token has permissions per zone (<code>zone.read</code>, <code>zone.write</code>, <code>purge</code>, <code>rules.write</code>, <code>analytics.read</code>) and an optional expiry date. Send it as a bearer token.</p>
+<pre class="code" data-lang="http"><code>GET https://api.velocet.example/edge/v2/zones HTTP/1.1
+Authorization: Bearer YOUR_API_TOKEN</code></pre>
+<ul><li>JSON over HTTPS; dates are ISO 8601 in UTC.</li><li>Rate limit: 1,200 requests per 5 minutes per token, <code>429</code> with <code>Retry-After</code> when exceeded.</li><li>Errors: <code>400</code> invalid request, <code>401</code> invalid token, <code>403</code> token lacks the permission, <code>404</code> not found, <code>429</code> rate limited.</li></ul>
+<div class="endpoint" id="get-zones">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/zones</code></div>
+<h4>List zones</h4>
+<p>A zone is a domain with its hostnames and configuration.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;zn_81QX2&quot;,
+      &quot;name&quot;: &quot;harbourline.example&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;hostnames&quot;: 4,
+      &quot;created_at&quot;: &quot;2026-03-11T10:22:00Z&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="post-zones-zone-id-hostnames">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/zones/{zone_id}/hostnames</code></div>
+<h4>Add a hostname</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>hostname</td><td>string</td><td>yes</td><td>Fully qualified hostname</td></tr><tr><td>origin</td><td>string</td><td>yes</td><td>Origin host or origin pool ID</td></tr><tr><td>tls</td><td>string</td><td>no</td><td><code>managed</code> (default) or the ID of an uploaded certificate</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;hostname&quot;: &quot;cdn.harbourline.example&quot;,
+  &quot;origin&quot;: &quot;origin.harbourline.example&quot;,
+  &quot;tls&quot;: &quot;managed&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;hn_5TW2&quot;,
+  &quot;hostname&quot;: &quot;cdn.harbourline.example&quot;,
+  &quot;status&quot;: &quot;pending_dns&quot;,
+  &quot;cname_target&quot;: &quot;harbourline.velocet-edge.example&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>hostname_exists</td><td>The hostname is already in use by a Velocet account</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="post-zones-zone-id-purge">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/zones/{zone_id}/purge</code></div>
+<h4>Purge cache</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>urls</td><td>array</td><td>no</td><td>Up to 500 URLs</td></tr><tr><td>tags</td><td>array</td><td>no</td><td>Cache tags</td></tr><tr><td>prefixes</td><td>array</td><td>no</td><td>URL prefixes</td></tr><tr><td>everything</td><td>boolean</td><td>no</td><td>Purge the whole zone</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;tags&quot;: [
+    &quot;product-1042&quot;,
+    &quot;homepage&quot;
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;prg_9K2MV&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;completed_in_ms&quot;: 118
+}</code></pre>
+</div>
+<div class="endpoint" id="put-zones-zone-id-rules">
+<div class="endpoint-head"><span class="method method-put">PUT</span><code class="path">/zones/{zone_id}/rules</code></div>
+<h4>Replace the edge rules</h4>
+<p>Replaces the ordered list of cache, header, redirect and WAF rules of the zone. Use <code>GET</code> on the same path to read them.</p>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;rules&quot;: [
+    {
+      &quot;match&quot;: &quot;path starts_with &#x27;/static/&#x27;&quot;,
+      &quot;action&quot;: &quot;cache&quot;,
+      &quot;ttl&quot;: 2592000
+    },
+    {
+      &quot;match&quot;: &quot;path eq &#x27;/login&#x27; and method eq &#x27;POST&#x27;&quot;,
+      &quot;action&quot;: &quot;rate_limit&quot;,
+      &quot;limit&quot;: 20,
+      &quot;period&quot;: 60
+    }
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;version&quot;: 37,
+  &quot;rules&quot;: 2,
+  &quot;deployed_at&quot;: &quot;2026-11-04T09:12:44Z&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-zones-zone-id-analytics-traffic">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/zones/{zone_id}/analytics/traffic</code></div>
+<h4>Read traffic analytics</h4>
+<p>Operational traffic figures for the customer&#x27;s own zone. These are not billing records and carry no prices.</p>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>since</td><td>query</td><td>string</td><td>yes</td><td>Start time, ISO 8601</td></tr><tr><td>until</td><td>query</td><td>string</td><td>yes</td><td>End time, ISO 8601</td></tr><tr><td>interval</td><td>query</td><td>string</td><td>no</td><td><code>1m</code>, <code>1h</code> or <code>1d</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;zone_id&quot;: &quot;zn_81QX2&quot;,
+  &quot;interval&quot;: &quot;1d&quot;,
+  &quot;series&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-11-03T00:00:00Z&quot;,
+      &quot;requests&quot;: 15521400,
+      &quot;cached_requests&quot;: 14980110,
+      &quot;bytes_out&quot;: 612448812201,
+      &quot;threats_blocked&quot;: 8812
+    }
+  ]
+}</code></pre>
+</div><nav class="docs-pager"><a href="billing-corrections.html">← Corrections and disputes</a><a href="support.html">Support and contacts →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

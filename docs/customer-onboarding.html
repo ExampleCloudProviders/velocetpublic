@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer onboarding | Velocet</title>
+<meta name="description" content="The customer onboarding form, its fields, the process and turnaround.">
+<meta property="og:title" content="Customer onboarding | Velocet">
+<meta property="og:description" content="The customer onboarding form, its fields, the process and turnaround.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Customer onboarding</h1><p class="lead-dark">The customer onboarding form, its fields, the process and turnaround.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html" class="active">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>To onboard a customer, submit the customer onboarding form in the Partner Portal (Customers → Onboard a customer). Velocet operations creates the customer&#x27;s Velocet account within one business day and emails an admin invite to the customer&#x27;s administrator. Bulk onboarding of more than 20 customers is available by uploading the same fields as a CSV template from the same page.</p>
+<h3>Form fields</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Required</th><th>Format and rules</th></tr></thead><tbody><tr><td>Customer reference</td><td>yes</td><td>Your own account ID for the customer, up to 64 characters, unique within your partner ID. It appears on every billing file row</td></tr><tr><td>Company legal name</td><td>yes</td><td>As it should appear on the account</td></tr><tr><td>Reseller</td><td>distributors only</td><td>The reseller that sells to the customer, from your reseller list</td></tr><tr><td>Registered address</td><td>yes</td><td>Street, city, postal code, country (ISO 3166-1 alpha-2)</td></tr><tr><td>Tax ID</td><td>no</td><td>VAT or tax number</td></tr><tr><td>Primary domain</td><td>yes</td><td>The customer&#x27;s main domain, for example <code>harbourline.example</code>; used for the duplicate check</td></tr><tr><td>Admin contact</td><td>yes</td><td>First name, last name, work email and phone of the person who receives the admin invite</td></tr><tr><td>Technical contact</td><td>no</td><td>Name and email for incident notifications</td></tr><tr><td>Products</td><td>yes</td><td>One or more of CDN, Image Optimizer, Edge Functions, Edge Shield. CDN is always enabled</td></tr><tr><td>Rate plan</td><td>yes</td><td><code>Standard</code> (pay as you go) or <code>Committed spend</code></td></tr><tr><td>Minimum monthly commitment</td><td>committed spend only</td><td>Amount in USD, EUR or GBP; at least 3,000. A signed commitment agreement must be attached</td></tr><tr><td>Commitment term</td><td>committed spend only</td><td>12, 24 or 36 months</td></tr><tr><td>Delivery regions</td><td>yes</td><td><code>All regions</code> (default) or <code>North America and Europe only</code></td></tr><tr><td>Expected monthly traffic</td><td>yes</td><td>Estimated GB delivered and requests per month, for capacity planning</td></tr><tr><td>Spend alert threshold</td><td>no</td><td>Monthly amount at which Velocet emails you and the customer</td></tr><tr><td>Requested start date</td><td>no</td><td>Default is as soon as possible</td></tr></tbody></table></div>
+<h3>What happens next</h3>
+<ol><li>The form is checked for completeness and screened against export-control and sanctions lists.</li><li>Velocet checks that the primary domain does not belong to an existing Velocet account.</li><li>Velocet operations creates the account, applies your partner price list and the selected rate plan, and enables the requested products.</li><li>The admin contact receives an invite email from <code>noreply@velocet.example</code>; the link is valid for 7 days and can be re-sent from the Partner Portal.</li><li>You receive a confirmation email with the Velocet account ID (for example <code>va_4KX9P2</code>), and the account appears under Customers in the Partner Portal.</li></ol>
+<p>Usage is billed from the moment the account is created. The first billing file row for a new customer appears in the file for the month in which the account was created.</p>
+<h3>Reasons for rejection</h3>
+<div class="table-wrap"><table><thead><tr><th>Reason</th><th>What to do</th></tr></thead><tbody><tr><td>Duplicate customer reference</td><td>Use a new reference, or submit a service request for the existing account</td></tr><tr><td>Domain belongs to another Velocet account</td><td>Ask the customer to request a transfer of the existing account to you</td></tr><tr><td>Sanctions or export-control match</td><td>Contact your partner manager</td></tr><tr><td>Commitment agreement missing or unsigned</td><td>Attach the signed agreement and resubmit</td></tr></tbody></table></div><nav class="docs-pager"><a href="partner-operations.html">← Partner operations at a glance</a><a href="service-requests.html">Service requests →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

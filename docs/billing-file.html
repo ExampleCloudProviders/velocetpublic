@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner billing file | Velocet</title>
+<meta name="description" content="File format, column specification and a sample.">
+<meta property="og:title" content="Partner billing file | Velocet">
+<meta property="og:description" content="File format, column specification and a sample.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Partner billing file</h1><p class="lead-dark">File format, column specification and a sample.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html" class="active">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The partner billing file holds the metered usage of all your customers for one calendar month at your partner price, with the suggested retail price next to it. It has <strong>one row per customer per SKU per period</strong>: a customer that used three SKUs in October has three rows in the October file. Credits, adjustments and commitment shortfalls are separate rows with their own <code>line_type</code>.</p>
+<h3>Format</h3>
+<ul><li>CSV as defined in RFC 4180: comma-separated, fields containing commas or quotes are enclosed in double quotes.</li><li>UTF-8 without byte order mark, LF line endings.</li><li>The first row is the header with the column names below, in this order. New columns are only ever added at the end and are announced 60 days ahead.</li><li>Decimal point <code>.</code>, no thousands separators. Quantities and unit prices have 6 decimals; amounts have 6 decimals and are rounded to 2 decimals on the invoice.</li><li>Dates are ISO 8601 (<code>YYYY-MM-DD</code>). The period is always one calendar month in UTC.</li><li>A file with no usage still has the header row.</li></ul>
+<h3>Columns</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>1</td><td><code>period_start</code></td><td>date</td><td>First day of the billing period</td></tr><tr><td>2</td><td><code>period_end</code></td><td>date</td><td>Last day of the billing period</td></tr><tr><td>3</td><td><code>partner_id</code></td><td>string(10)</td><td>Your partner ID, for example <code>P10482</code></td></tr><tr><td>4</td><td><code>customer_reference</code></td><td>string(64)</td><td>The customer reference you gave in the onboarding form</td></tr><tr><td>5</td><td><code>velocet_account_id</code></td><td>string(16)</td><td>Velocet account ID, for example <code>va_4KX9P2</code></td></tr><tr><td>6</td><td><code>customer_name</code></td><td>string(200)</td><td>Company legal name on the account</td></tr><tr><td>7</td><td><code>sku</code></td><td>string(32)</td><td>Product code (see Product codes)</td></tr><tr><td>8</td><td><code>description</code></td><td>string(200)</td><td>SKU description, or the reason for a credit or adjustment</td></tr><tr><td>9</td><td><code>region</code></td><td>enum</td><td><code>naeu</code>, <code>apac</code>, <code>latam</code>, <code>mea</code> for data-delivered SKUs; <code>global</code> for every other SKU</td></tr><tr><td>10</td><td><code>quantity</code></td><td>decimal(18,6)</td><td>Measured quantity in <code>unit</code>; 1 for shortfall, credit and adjustment rows</td></tr><tr><td>11</td><td><code>unit</code></td><td>string(32)</td><td><code>GB</code>, <code>10,000 requests</code>, <code>1M invocations</code>, <code>1M CPU-ms</code>, <code>1M requests</code>, <code>commitment</code> or <code>credit</code></td></tr><tr><td>12</td><td><code>unit_cost</code></td><td>decimal(18,6)</td><td>Partner price per unit (blended for tiered SKUs); negative for credits</td></tr><tr><td>13</td><td><code>suggested_retail_price</code></td><td>decimal(18,6)</td><td>Suggested retail price per unit, at standard or committed rates</td></tr><tr><td>14</td><td><code>amount</code></td><td>decimal(18,6)</td><td>Partner amount: what Velocet invoices you for the row</td></tr><tr><td>15</td><td><code>retail_amount</code></td><td>decimal(18,6)</td><td>Quantity at suggested retail prices, for reference</td></tr><tr><td>16</td><td><code>currency</code></td><td>enum</td><td><code>USD</code>, <code>EUR</code> or <code>GBP</code>; your partner billing currency</td></tr><tr><td>17</td><td><code>line_type</code></td><td>enum</td><td><code>usage</code>, <code>commitment_shortfall</code>, <code>credit</code> or <code>adjustment</code></td></tr><tr><td>18</td><td><code>rate_plan</code></td><td>enum</td><td><code>standard</code> or <code>commit</code></td></tr></tbody></table></div>
+<h3>Sample</h3>
+<pre class="code" data-lang="csv"><code>period_start,period_end,partner_id,customer_reference,velocet_account_id,customer_name,sku,description,region,quantity,unit,unit_cost,suggested_retail_price,amount,retail_amount,currency,line_type,rate_plan
+2026-10-01,2026-10-31,P10482,ACC-3000,va_4KX9P2,Harbourline Media Ltd,VC-CDN-GB-NAEU,&quot;CDN data delivered, North America and Europe&quot;,naeu,18420.512000,GB,0.030322,0.040429,558.538440,744.717920,USD,usage,standard
+2026-10-01,2026-10-31,P10482,ACC-3000,va_4KX9P2,Harbourline Media Ltd,VC-CDN-GB-APAC,&quot;CDN data delivered, Asia Pacific&quot;,apac,2210.004000,GB,0.056250,0.075000,124.312725,165.750300,USD,usage,standard
+2026-10-01,2026-10-31,P10482,ACC-3000,va_4KX9P2,Harbourline Media Ltd,VC-CDN-REQ,&quot;CDN HTTPS requests, per 10,000&quot;,global,48213.770000,&quot;10,000 requests&quot;,0.005625,0.007500,271.202456,361.603275,USD,usage,standard
+2026-10-01,2026-10-31,P10482,ACC-3000,va_4KX9P2,Harbourline Media Ltd,VC-SHIELD-REQ,&quot;Edge Shield WAF-inspected requests, per million&quot;,global,482.137700,1M requests,0.750000,1.000000,361.603275,482.137700,USD,usage,standard
+2026-10-01,2026-10-31,P10482,ACC-3117,va_7RQ3MD,Pinecrest Outfitters Inc,VC-CDN-GB-NAEU,&quot;CDN data delivered, North America and Europe&quot;,naeu,96240.880000,GB,0.021083,0.028111,2029.064850,2705.419800,USD,usage,commit
+2026-10-01,2026-10-31,P10482,ACC-3117,va_7RQ3MD,Pinecrest Outfitters Inc,VC-IMG-REQ,&quot;Image Optimizer requests, per 10,000&quot;,global,9120.400000,&quot;10,000 requests&quot;,0.405000,0.540000,3693.762000,4925.016000,USD,usage,commit
+2026-10-01,2026-10-31,P10482,ACC-3117,va_7RQ3MD,Pinecrest Outfitters Inc,VC-EDGEFN-INV,&quot;Edge Functions invocations, per million&quot;,global,212.448100,1M invocations,0.405000,0.540000,86.041481,114.721974,USD,usage,commit
+2026-10-01,2026-10-31,P10482,ACC-3204,va_9DN5HC,Kestrel Games GmbH,VC-CDN-GB-NAEU,&quot;CDN data delivered, North America and Europe&quot;,naeu,1520.400000,GB,0.030375,0.040500,46.182150,61.576200,USD,usage,commit
+2026-10-01,2026-10-31,P10482,ACC-3204,va_9DN5HC,Kestrel Games GmbH,VC-CDN-REQ,&quot;CDN HTTPS requests, per 10,000&quot;,global,3104.200000,&quot;10,000 requests&quot;,0.005063,0.006750,15.715013,20.953350,USD,usage,commit
+2026-10-01,2026-10-31,P10482,ACC-3204,va_9DN5HC,Kestrel Games GmbH,VC-COMMIT-SHORTFALL,&quot;Minimum monthly commitment shortfall, commitment 3,000.00&quot;,global,1.000000,commitment,2188.102838,2917.470450,2188.102838,2917.470450,USD,commitment_shortfall,commit
+2026-10-01,2026-10-31,P10482,ACC-2954,va_2HM8TW,Lindqvist Audio AB,VC-CDN-GB-NAEU,&quot;Service level credit for September 2026&quot;,naeu,1.000000,credit,-45.000000,-60.000000,-45.000000,-60.000000,USD,credit,standard</code></pre>
+<h3>Reconciliation rules</h3>
+<ul><li>The sum of <code>amount</code> over all rows equals the net amount of the partner invoice for the same period, before tax.</li><li><code>customer_reference</code> and <code>velocet_account_id</code> identify the customer; use <code>velocet_account_id</code> if a reference was changed during the month.</li><li>A customer onboarded during the month has rows from its creation date; a cancelled customer has rows until the end of the month of cancellation.</li><li><code>retail_amount</code> is informational only. Velocet never invoices end customers of partners.</li></ul><nav class="docs-pager"><a href="product-codes.html">← Product codes</a><a href="billing-delivery.html">File delivery and SFTP →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

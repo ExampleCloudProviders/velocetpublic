@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service requests | Velocet</title>
+<meta name="description" content="Plan changes, product and region changes, suspensions and cancellations.">
+<meta property="og:title" content="Service requests | Velocet">
+<meta property="og:description" content="Plan changes, product and region changes, suspensions and cancellations.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Service requests</h1><p class="lead-dark">Plan changes, product and region changes, suspensions and cancellations.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html" class="active">Service requests</a><a href="product-codes.html">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Every change to a customer account that is not configuration (configuration is done by the customer in the dashboard or the Edge Configuration API) is requested with a service request in the Partner Portal (Customers → select the customer → New service request). Service requests are completed within 2 business days.</p>
+<div class="table-wrap"><table><thead><tr><th>Request type</th><th>Effective</th><th>Notes</th></tr></thead><tbody><tr><td>Change rate plan (Standard to Committed spend)</td><td>First day of the next month</td><td>Signed commitment agreement required; submit by the 20th to be effective next month</td></tr><tr><td>Change minimum monthly commitment</td><td>First day of the next month</td><td>Increases at any time; decreases only at the end of the commitment term</td></tr><tr><td>Enable or disable a product</td><td>On completion</td><td>Disabling Edge Functions removes deployed functions after 30 days</td></tr><tr><td>Change delivery regions</td><td>On completion</td><td>Usage before the change is billed at the regions served</td></tr><tr><td>Change admin contact</td><td>On completion</td><td>A new admin invite is sent</td></tr><tr><td>Suspend for non-payment</td><td>Within 4 business hours</td><td>Traffic is no longer served; usage stops. Resume with a new request</td></tr><tr><td>Cancel the customer</td><td>End of the current calendar month</td><td>Usage until the end of the month is billed; account data is deleted 30 days later</td></tr><tr><td>Transfer a customer to you</td><td>First day of the next month</td><td>Requires the customer&#x27;s written consent</td></tr></tbody></table></div>
+<h3>Cancellation</h3>
+<p>A cancellation is effective at the end of the calendar month in which it is completed. The customer keeps full service until then. The billing file of that month is the last one that holds rows for the customer. A customer on a committed-spend agreement can be cancelled only at the end of the commitment term, unless the agreement says otherwise; earlier cancellation requests are rejected.</p>
+<h3>What cannot be requested</h3>
+<ul><li>Velocet does not take orders for individual products or quantities: products are enabled on the account and charged by measured usage.</li><li>Prices cannot be set per customer by the partner. Your partner price list applies to every customer; you set your own resale prices.</li><li>Accounts cannot be moved between partner IDs without a transfer request.</li></ul><nav class="docs-pager"><a href="customer-onboarding.html">← Customer onboarding</a><a href="product-codes.html">Product codes →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

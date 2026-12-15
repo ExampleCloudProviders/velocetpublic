@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product codes | Velocet</title>
+<meta name="description" content="Every metered SKU with its unit and tiering rules.">
+<meta property="og:title" content="Product codes | Velocet">
+<meta property="og:description" content="Every metered SKU with its unit and tiering rules.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#9a3412;--accent:#facc15;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#c2410c;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/edge-functions.html">Edge Functions now run in all 310 points of presence <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Velocet home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to an expert</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Velocet Partner Operations Guide</a></p><h1>Product codes</h1><p class="lead-dark">Every metered SKU with its unit and tiering rules.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner Operations Guide</p><a href="index.html">Overview</a><a href="partner-operations.html">Partner operations at a glance</a><a href="customer-onboarding.html">Customer onboarding</a><a href="service-requests.html">Service requests</a><a href="product-codes.html" class="active">Product codes</a><a href="billing-file.html">Partner billing file</a><a href="billing-delivery.html">File delivery and SFTP</a><a href="billing-corrections.html">Corrections and disputes</a><a href="edge-configuration-api.html">Edge Configuration API</a><a href="support.html">Support and contacts</a><a class="docs-md" href="velocet-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Every Velocet product is charged by measured usage. The SKUs below are the values of the <code>sku</code> column in the billing file. Partner unit costs are in your partner price list in the Partner Portal (Billing → Price list).</p>
+<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Description</th><th>Unit</th><th>Measured as</th><th>Tiered</th></tr></thead><tbody><tr><td><code>VC-CDN-GB-NAEU</code></td><td>CDN data delivered, North America and Europe</td><td><code>GB</code></td><td>Bytes sent to end users from points of presence in the region, 10^9 bytes per GB</td><td>Yes, by monthly volume</td></tr><tr><td><code>VC-CDN-GB-APAC</code></td><td>CDN data delivered, Asia Pacific</td><td><code>GB</code></td><td>As above</td><td>Yes, by monthly volume</td></tr><tr><td><code>VC-CDN-GB-LATAM</code></td><td>CDN data delivered, Latin America</td><td><code>GB</code></td><td>As above</td><td>Yes, by monthly volume</td></tr><tr><td><code>VC-CDN-GB-MEA</code></td><td>CDN data delivered, Middle East and Africa</td><td><code>GB</code></td><td>As above</td><td>Yes, by monthly volume</td></tr><tr><td><code>VC-CDN-REQ</code></td><td>CDN HTTPS requests</td><td><code>10,000 requests</code></td><td>HTTP and HTTPS requests served, divided by 10,000</td><td>No</td></tr><tr><td><code>VC-IMG-REQ</code></td><td>Image Optimizer requests</td><td><code>10,000 requests</code></td><td>Requests served with an image transformation, divided by 10,000</td><td>No</td></tr><tr><td><code>VC-EDGEFN-INV</code></td><td>Edge Functions invocations</td><td><code>1M invocations</code></td><td>Function invocations, divided by 1,000,000</td><td>No</td></tr><tr><td><code>VC-EDGEFN-CPU</code></td><td>Edge Functions CPU time above 50 ms</td><td><code>1M CPU-ms</code></td><td>CPU milliseconds above 50 ms per invocation, divided by 1,000,000</td><td>No</td></tr><tr><td><code>VC-SHIELD-REQ</code></td><td>Edge Shield WAF-inspected requests</td><td><code>1M requests</code></td><td>Requests inspected by the WAF, excluding requests blocked during a declared DDoS attack, divided by 1,000,000</td><td>No</td></tr><tr><td><code>VC-COMMIT-SHORTFALL</code></td><td>Minimum monthly commitment shortfall</td><td><code>commitment</code></td><td>Commitment minus the month&#x27;s usage at committed retail rates, if positive; quantity is always 1, <code>suggested_retail_price</code> is the shortfall and <code>unit_cost</code> the shortfall at partner price</td><td>No</td></tr></tbody></table></div>
+<h3>Tiered data rates</h3>
+<p>Data-delivered SKUs are tiered per customer account, per region and per calendar month: the first 10 TB, the next 40 TB, the next 100 TB, and everything above 150 TB each have their own rate. The billing file holds one row per SKU, with <code>unit_cost</code> set to the blended rate (<code>amount</code> divided by <code>quantity</code>, rounded to 6 decimals). <code>amount</code> is authoritative; the tier breakdown of each row is shown in the Partner Portal (Billing → Usage detail).</p>
+<pre class="code" data-lang="text"><code>Example: 18,420.512 GB delivered in North America and Europe, standard partner rates
+
+Tier 1   10,000.000 GB x 0.033750 = 337.500000
+Tier 2    8,420.512 GB x 0.026250 = 221.038440
+                                    ----------
+amount                              558.538440
+unit_cost = 558.538440 / 18,420.512 = 0.030322</code></pre>
+<div class="callout">Rows of customers on committed-spend agreements carry <code>rate_plan</code> = <code>commit</code> and already include the commitment discount.</div><nav class="docs-pager"><a href="service-requests.html">← Service requests</a><a href="billing-file.html">Partner billing file →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--primary)"/><polygon points="18,5 9,18 15,18 13,27 23,13 17,13" fill="var(--accent)"/></svg><span class="wordmark">Velocet</span></a><p>Content delivery, edge compute and edge security on one global network, sold directly and through partners.</p>
+<p class="small">Velocet Networks B.V.<br>Keizersgracht 520, 1017 EK Amsterdam, Netherlands</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cdn.html">Velocet CDN</a></li><li><a href="../products/image-optimizer.html">Velocet Image Optimizer</a></li><li><a href="../products/edge-functions.html">Velocet Edge Functions</a></li><li><a href="../products/edge-shield.html">Velocet Edge Shield</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner Operations Guide</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Velocet Networks B.V.. All rights reserved.</span><span>velocet.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
